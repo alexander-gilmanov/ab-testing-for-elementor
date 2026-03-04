@@ -1,0 +1,469 @@
+/**
+ * A/B Testing for Elementor — Admin styles.
+ * Elementor-like panels, typography, and accent buttons.
+ *
+ * @package ABTestingForElementor
+ */
+
+/* Elementor-style accent (matches Role Manager / editor) */
+:root {
+  --abte-accent: #93003f;
+  --abte-accent-hover: #7a0034;
+  --abte-panel-bg: #fff;
+  --abte-border: 1px solid #e6e8ea;
+  --abte-border-radius: 4px;
+  --abte-text: #222;
+  --abte-text-muted: #515962;
+  --abte-input-border: #ddd;
+  --abte-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, sans-serif;
+}
+
+/* Wrap: ensure our pages have a clean base */
+.abte-admin-wrap {
+  font-family: var(--abte-font);
+  color: var(--abte-text);
+  margin-right: 20px;
+}
+
+/* Panel card (white, rounded, subtle shadow — like Elementor Role Manager) */
+.abte-admin-panel {
+  background: var(--abte-panel-bg);
+  border: var(--abte-border);
+  border-radius: var(--abte-border-radius);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  padding: 24px 28px;
+  margin-top: 20px;
+  max-width: 900px;
+}
+
+.abte-admin-panel--experiments {
+  max-width: 1200px;
+}
+
+/* Titles and subtitles */
+.abte-admin-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--abte-text);
+  margin-bottom: 4px;
+}
+
+.abte-admin-subtitle {
+  font-size: 14px;
+  color: var(--abte-text-muted);
+  margin: 0 0 20px 0;
+}
+
+.abte-back-link {
+  margin-bottom: 20px;
+}
+
+.abte-back-link a {
+  color: var(--abte-accent);
+  text-decoration: none;
+}
+
+.abte-back-link a:hover {
+  text-decoration: underline;
+}
+
+/* Postbox panels (New experiment, etc.) — Elementor look */
+.abte-admin-wrap .abte-postbox-wrap {
+  max-width: 720px;
+  margin-top: 20px;
+}
+
+.abte-admin-wrap .postbox {
+  margin-bottom: 20px;
+  border: var(--abte-border);
+  border-radius: var(--abte-border-radius);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  background: var(--abte-panel-bg);
+}
+
+.abte-admin-wrap .postbox .inside {
+  padding: 0 20px 20px;
+}
+
+.abte-admin-wrap .postbox-header {
+  padding: 14px 20px;
+  border-bottom: var(--abte-border);
+  background: #f9fafa;
+  border-radius: var(--abte-border-radius) var(--abte-border-radius) 0 0;
+}
+
+.abte-admin-wrap .postbox-header .hndle {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--abte-text);
+  padding: 0;
+  margin: 0;
+  border: none;
+}
+
+/* Form tables */
+.abte-admin-wrap .form-table th {
+  padding: 15px 10px 15px 0;
+  font-weight: 500;
+  color: var(--abte-text);
+}
+
+.abte-admin-wrap .form-table td {
+  padding: 15px 10px;
+}
+
+.abte-admin-wrap .form-table .description {
+  color: var(--abte-text-muted);
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+/* Inputs and selects — rounded, clean border */
+.abte-admin-wrap input[type="text"],
+.abte-admin-wrap input[type="number"],
+.abte-admin-wrap input[type="url"],
+.abte-admin-wrap select,
+.abte-admin-wrap textarea {
+  border: 1px solid var(--abte-input-border);
+  border-radius: var(--abte-border-radius);
+  padding: 8px 12px;
+  font-size: 14px;
+  font-family: var(--abte-font);
+  max-width: 100%;
+}
+
+.abte-admin-wrap input:focus,
+.abte-admin-wrap select:focus,
+.abte-admin-wrap textarea:focus {
+  border-color: var(--abte-accent);
+  outline: none;
+  box-shadow: 0 0 0 1px var(--abte-accent);
+}
+
+.abte-admin-wrap .regular-text {
+  min-width: 280px;
+}
+
+/* Primary button — Elementor accent */
+.abte-admin-wrap .button.abte-btn-primary,
+.abte-admin-wrap .button.button-primary,
+.abte-admin-wrap input[type="submit"].button-primary {
+  background: var(--abte-accent) !important;
+  border-color: var(--abte-accent) !important;
+  color: #fff !important;
+  border-radius: var(--abte-border-radius);
+  padding: 6px 16px;
+  font-weight: 500;
+  box-shadow: none;
+}
+
+.abte-admin-wrap .button.abte-btn-primary:hover,
+.abte-admin-wrap .button.button-primary:hover,
+.abte-admin-wrap input[type="submit"].button-primary:hover {
+  background: var(--abte-accent-hover) !important;
+  border-color: var(--abte-accent-hover) !important;
+  color: #fff !important;
+}
+
+/* Secondary / default buttons */
+.abte-admin-wrap .button.abte-btn-secondary,
+.abte-admin-wrap .button:not(.abte-btn-primary):not(.button-primary) {
+  border-radius: var(--abte-border-radius);
+  padding: 6px 16px;
+}
+
+/* Page title action (Add New, etc.) */
+.abte-admin-wrap .page-title-action {
+  border-radius: var(--abte-border-radius);
+  padding: 4px 12px;
+  font-weight: 500;
+}
+
+/* Experiments list: one toolbar row — bulk left, search right, table full width below */
+.abte-admin-wrap .abte-admin-panel--experiments form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  row-gap: 16px;
+}
+
+/* Hidden page input: keep in flow but out of visual order */
+.abte-admin-wrap .abte-admin-panel--experiments form input[type="hidden"] {
+  order: 0;
+}
+
+.abte-admin-wrap .abte-admin-panel--experiments form table.wp-list-table {
+  width: 100%;
+  min-width: 100%;
+  flex: 1 1 100%;
+  order: 10;
+}
+
+/* Toolbar row: bulk actions on the left (order 1) */
+.abte-admin-wrap .abte-admin-panel--experiments .tablenav.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-bottom: 0;
+  order: 1;
+  flex: 0 0 auto;
+}
+
+/* Search box on the right (order 2) — WP outputs .search-box before tablenav in DOM */
+.abte-admin-wrap .abte-admin-panel--experiments form .search-box {
+  order: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  margin-left: auto;
+  flex: 0 0 auto;
+}
+
+.abte-admin-wrap .abte-admin-panel--experiments form .search-box input[type="search"],
+.abte-admin-wrap .abte-admin-panel--experiments form .search-box .search-input {
+  width: 200px;
+  min-height: 32px;
+}
+
+/* Legacy selector if theme uses .search-form */
+.abte-admin-wrap .abte-admin-panel--experiments form .search-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  order: 2;
+  margin-left: auto;
+  margin-bottom: 0;
+}
+
+.abte-admin-wrap .abte-admin-panel--experiments .tablenav.bottom {
+  display: none;
+}
+
+/* Bulk actions: select without overlapping arrow */
+.abte-admin-wrap .abte-admin-panel--experiments .tablenav .actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.abte-admin-wrap .abte-admin-panel--experiments .tablenav .actions select {
+  min-width: 150px;
+  padding: 6px 28px 6px 12px;
+  font-size: 13px;
+  border: 1px solid var(--abte-input-border);
+  border-radius: var(--abte-border-radius);
+  background-color: #fff;
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23515962' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+
+.abte-admin-wrap .abte-admin-panel--experiments .tablenav .actions select:focus {
+  border-color: var(--abte-accent);
+  outline: none;
+}
+
+.abte-admin-wrap .abte-admin-panel--experiments .tablenav .search-input {
+  border: 1px solid var(--abte-input-border);
+  border-radius: var(--abte-border-radius);
+  padding: 6px 10px;
+  font-size: 13px;
+  min-height: 32px;
+}
+
+.abte-admin-wrap .abte-admin-panel--experiments .tablenav .button {
+  border-radius: var(--abte-border-radius);
+  padding: 4px 12px;
+  font-size: 13px;
+}
+
+.abte-admin-wrap .abte-admin-panel--experiments .tablenav .tablenav-pages {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--abte-text-muted);
+  align-self: center;
+}
+
+/* Consistent height and alignment for toolbar controls */
+.abte-admin-wrap .abte-admin-panel--experiments .tablenav.top .actions,
+.abte-admin-wrap .abte-admin-panel--experiments .tablenav.top .bulkactions {
+  align-items: center;
+}
+
+.abte-admin-wrap .abte-admin-panel--experiments .tablenav .actions select,
+.abte-admin-wrap .abte-admin-panel--experiments .tablenav .button,
+.abte-admin-wrap .abte-admin-panel--experiments form .search-box input,
+.abte-admin-wrap .abte-admin-panel--experiments form .search-box .button {
+  min-height: 32px;
+  box-sizing: border-box;
+}
+
+/* List table inside experiments panel */
+.abte-admin-wrap .abte-admin-panel--experiments .wp-list-table {
+  border: var(--abte-border);
+  border-radius: var(--abte-border-radius);
+  overflow: hidden;
+}
+
+.abte-admin-wrap .abte-admin-panel--experiments .wp-list-table thead th {
+  background: #f9fafa;
+  padding: 12px 14px;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--abte-text);
+  border-bottom: var(--abte-border);
+}
+
+.abte-admin-wrap .abte-admin-panel--experiments .wp-list-table tbody td {
+  padding: 14px 16px;
+  vertical-align: middle;
+  font-size: 13px;
+}
+
+.abte-admin-wrap .abte-admin-panel--experiments .wp-list-table tbody tr:hover {
+  background: #f9fafa;
+}
+
+/* Results column: A / B blocks with icons */
+.abte-admin-wrap .abte-admin-panel--experiments .abte-stats-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  font-size: 12px;
+  color: var(--abte-text-muted);
+}
+
+.abte-admin-wrap .abte-admin-panel--experiments .abte-stat-variant {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding: 6px 10px;
+  background: #f5f6f7;
+  border-radius: var(--abte-border-radius);
+}
+
+.abte-admin-wrap .abte-admin-panel--experiments .abte-stat-variant .abte-stat-label {
+  font-weight: 600;
+  color: var(--abte-text);
+  margin-right: 2px;
+}
+
+.abte-admin-wrap .abte-admin-panel--experiments .abte-stat-variant .abte-stat-pct {
+  font-weight: 600;
+  color: var(--abte-text);
+}
+
+/* Row actions: compact, with dashicons */
+.abte-admin-wrap .abte-admin-panel--experiments .wp-list-table .row-actions {
+  margin-top: 4px;
+  padding: 0;
+  font-size: 12px;
+}
+
+.abte-admin-wrap .abte-admin-panel--experiments .wp-list-table .row-actions span {
+  margin-right: 6px;
+}
+
+.abte-admin-wrap .abte-admin-panel--experiments .wp-list-table .row-actions a {
+  color: var(--abte-text-muted);
+}
+
+.abte-admin-wrap .abte-admin-panel--experiments .wp-list-table .row-actions a:hover {
+  color: var(--abte-accent);
+}
+
+.abte-admin-wrap .abte-admin-panel--experiments .wp-list-table .row-actions .delete a {
+  color: #b32d2e;
+}
+
+.abte-admin-wrap .abte-admin-panel--experiments .wp-list-table .row-actions .delete a:hover {
+  color: #d63638;
+}
+
+.abte-admin-wrap .abte-admin-panel--experiments .wp-list-table .row-actions .dashicons {
+  font-size: 14px;
+  width: 14px;
+  height: 14px;
+  vertical-align: middle;
+  margin-right: 2px;
+}
+
+/* Results page stats table */
+.abte-admin-wrap .abte-stats-table {
+  width: 100%;
+  max-width: 720px;
+  border: var(--abte-border);
+  border-radius: var(--abte-border-radius);
+  border-collapse: collapse;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.abte-admin-wrap .abte-stats-table thead th {
+  background: #f9fafa;
+  padding: 12px 14px;
+  font-weight: 600;
+  color: var(--abte-text);
+  border-bottom: var(--abte-border);
+  text-align: left;
+}
+
+.abte-admin-wrap .abte-stats-table tbody td {
+  padding: 12px 14px;
+  border-bottom: var(--abte-border);
+}
+
+.abte-admin-wrap .abte-stats-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.abte-admin-wrap .abte-stats-table tbody tr:nth-child(even) {
+  background: #f9fafa;
+}
+
+.abte-significance {
+  margin: 0 0 20px 0;
+  font-size: 13px;
+}
+
+.abte-significance-yes {
+  color: #0a875a;
+}
+
+.abte-significance-no {
+  color: var(--abte-text-muted);
+}
+
+.abte-result-actions .button {
+  margin-right: 8px;
+}
+
+/* Goal type radios */
+.abte-admin-wrap .abte-goal-type label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 400;
+}
+
+.abte-admin-wrap .submit {
+  margin-top: 20px;
+}
+
+.abte-sep {
+  margin: 0 4px;
+  color: var(--abte-text-muted);
+}
+
+/* Inline field validation errors */
+.abte-field-error {
+  color: #d63638;
+  font-size: 13px;
+  margin: 6px 0 0;
+  padding: 0;
+}

@@ -1,0 +1,381 @@
+/**
+ * A/B Testing for Elementor — editor styles.
+ * Uses Elementor editor CSS variables (--e-a-*) so popups match the panel theme (light/dark).
+ * Fallbacks are dark-theme values for when the editor uses the dark theme.
+ *
+ * @package ABTestingForElementor
+ */
+
+.abte-flask-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  margin-left: 10px;
+}
+
+.abte-flask-btn .abte-flask-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.abte-flask-btn .abte-flask-icon svg {
+  display: block;
+}
+
+/* Overlay container */
+.abte-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100000;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--e-a-font-family, Roboto, Arial, sans-serif);
+}
+
+.abte-overlay[style*="flex"] {
+  align-items: center;
+  justify-content: center;
+}
+
+.abte-overlay-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+/* Panel-style box (Elementor native) */
+.abte-overlay-box {
+  position: relative;
+  background: var(--e-a-bg-default, #1f2124);
+  color: var(--e-a-color-txt, #d5d8dc);
+  border: var(--e-a-border, 1px solid var(--e-a-border-color, #333438));
+  border-radius: var(--e-a-border-radius, 3px);
+  box-shadow: var(--e-a-popover-shadow, 0 2px 15px rgba(0, 0, 0, 0.5));
+  padding: 24px;
+  padding-top: 40px;
+  min-width: 320px;
+  max-width: 90vw;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.abte-overlay-close-x {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--e-a-color-txt-muted, #9da5ae);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: var(--e-a-border-radius, 3px);
+  transition: var(--e-a-transition-hover, color 0.2s);
+}
+
+.abte-overlay-close-x:hover {
+  color: var(--e-a-color-txt, #d5d8dc);
+}
+
+.abte-overlay-content {
+  margin-bottom: 20px;
+}
+
+.abte-overlay-content p {
+  margin: 0 0 12px 0;
+  color: var(--e-a-color-txt, #d5d8dc);
+}
+
+.abte-version-message {
+  margin: 0 0 16px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--e-a-color-txt-accent, #fff);
+}
+
+.abte-actions-label {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--e-a-color-txt-muted, #9da5ae);
+}
+
+/* Stats table — panel-style */
+.abte-stats-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.abte-stats-table th,
+.abte-stats-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: var(--e-a-border, 1px solid var(--e-a-border-color, #333438));
+  color: var(--e-a-color-txt, #d5d8dc);
+}
+
+.abte-stats-table th {
+  font-weight: 600;
+  color: var(--e-a-color-txt-muted, #9da5ae);
+}
+
+.abte-stats-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.abte-winner-actions {
+  margin-top: 16px;
+  margin-bottom: 12px;
+}
+
+.abte-winner-actions .abte-actions-label {
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.abte-winner-actions .elementor-button {
+  margin-inline-end: 8px;
+}
+
+.abte-significance {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--e-a-color-txt-muted, #9da5ae);
+}
+
+/* Actions row — Elementor-style buttons */
+.abte-overlay-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: var(--e-a-border, 1px solid var(--e-a-border-color, #333438));
+  align-items: center;
+}
+
+.abte-overlay-actions .elementor-button,
+.abte-overlay-actions .abte-btn {
+  margin: 0;
+  font-family: var(--e-a-font-family, inherit);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: var(--e-a-border-radius, 3px);
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: var(--e-a-transition-hover, background 0.2s);
+  background-color: var(--e-a-btn-bg, #515962);
+  color: var(--e-a-btn-color-invert, #fff);
+}
+
+.abte-overlay-actions .elementor-button:hover,
+.abte-overlay-actions .abte-btn:hover {
+  background-color: var(--e-a-btn-bg-hover);
+}
+
+.abte-overlay-actions .elementor-button.elementor-button-success,
+.abte-overlay-actions .abte-btn-primary {
+  background-color: var(--e-a-btn-bg-accent);
+  color: var(--e-a-color-txt-invert);
+}
+
+.abte-overlay-actions .elementor-button.elementor-button-success:hover,
+.abte-overlay-actions .abte-btn-primary:hover {
+  background-color: var(--e-a-btn-bg-accent-hover);
+}
+
+.abte-overlay-actions a.elementor-button {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+/* Floating button — Elementor accent */
+.abte-editor-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 99999;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--e-a-btn-bg-accent, #93003f);
+  color: var(--e-a-color-txt-invert, #fff);
+  border: none;
+  border-radius: var(--e-a-border-radius, 3px);
+  font-family: var(--e-a-font-family, Roboto, Arial, sans-serif);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: var(--e-a-popover-shadow, 0 2px 15px rgba(0, 0, 0, 0.5));
+  transition: var(--e-a-transition-hover, all 0.2s);
+}
+
+.abte-editor-fab:hover {
+  background: var(--e-a-btn-bg-accent-hover, #8f1a4c);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.abte-editor-fab .abte-editor-fab-icon {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.abte-editor-fab .abte-editor-fab-label {
+  white-space: nowrap;
+}
+
+/* Config modal — fixed width so long text doesn’t stretch it */
+.abte-config-overlay .abte-config-box {
+  width: 420px;
+  max-width: 90vw;
+  box-sizing: border-box;
+}
+
+.abte-config-row {
+  margin: 16px 0;
+}
+
+.abte-config-row label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--e-a-color-txt, #d5d8dc);
+}
+
+.abte-config-overlay .abte-overlay-content h3 {
+  margin: 0 0 16px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--e-a-color-txt-accent, #fff);
+}
+
+.abte-input {
+  width: 100%;
+  padding: 8px 12px;
+  background: var(--e-a-bg-active, #333438);
+  border: var(--e-a-border, 1px solid var(--e-a-border-color, #333438));
+  border-radius: var(--e-a-border-radius, 3px);
+  font-family: var(--e-a-font-family, inherit);
+  font-size: 13px;
+  color: var(--e-a-color-txt, #d5d8dc);
+  box-sizing: border-box;
+}
+
+.abte-input::placeholder {
+  color: var(--e-a-color-txt-muted, #9da5ae);
+}
+
+.abte-input:focus {
+  outline: none;
+  border-color: var(--e-a-border-color-focus);
+}
+
+.abte-input.small {
+  width: 80px;
+}
+
+/* Goal page select — prevent "— Select a page —" and option text from being cut off */
+.abte-config-row select.abte-input {
+  width: 100%;
+  min-width: 280px;
+  max-width: 100%;
+  padding: 6px 28px 6px 12px;
+  line-height: 1.4;
+  height: auto;
+  min-height: 32px;
+  box-sizing: border-box;
+}
+
+.abte-goal-radios label {
+  display: inline-block;
+  margin-right: 16px;
+  font-weight: 400;
+  color: var(--e-a-color-txt, #d5d8dc);
+}
+
+.abte-goal-radios input {
+  margin-inline-end: 6px;
+}
+
+/* Info box for CTA (and similar) instructions — “i” icon + wrapped text */
+.abte-info-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--e-a-bg-active, rgba(255, 255, 255, 0.06));
+  border: 1px solid var(--e-a-border-color, rgba(255, 255, 255, 0.08));
+  border-radius: var(--e-a-border-radius, 3px);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--e-a-color-txt-muted, #9da5ae);
+}
+
+.abte-info-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--e-a-color-txt-muted, #9da5ae);
+  color: var(--e-a-bg-default, #1f2124);
+  font-size: 12px;
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1;
+}
+
+.abte-info-text {
+  flex: 1;
+  min-width: 0;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.abte-info-text code {
+  font-size: 11px;
+  padding: 1px 4px;
+  background: var(--e-a-bg-default, rgba(0, 0, 0, 0.2));
+  border-radius: 2px;
+}
+
+/* Config modal validation error */
+.abte-config-error {
+  color: #e74c3c;
+  font-size: 12px;
+  margin: 0 0 4px;
+  padding: 0;
+}
+
+/* Toolbar button (legacy, if ever re-used) */
+.abte-ab-toolbar-btn .MuiSvgIcon-root {
+  color: inherit;
+}
+
+.abte-ab-toolbar-btn .MuiSvgIcon-root text {
+  fill: currentColor;
+}

@@ -1,0 +1,21 @@
+/.git/
+/build/
+/vendor/
+/node_modules/
+
+# IDE / editor
+.DS_Store
+.idea/
+.vscode/
+.cursor/
+
+# OS / misc
+Thumbs.db
+*.log
+
+# Composer / Node lock files (optional for this repo)
+composer.lock
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+

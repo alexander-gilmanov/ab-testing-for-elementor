@@ -1,0 +1,16 @@
+{
+  "name": "melograno/ab-testing-for-elementor",
+  "description": "A/B Testing for Elementor — run split-test experiments on any Elementor page.",
+  "type": "wordpress-plugin",
+  "version": "0.1.0",
+  "license": "GPL-2.0-or-later",
+  "authors": [{ "name": "Melograno Venture Studio", "homepage": "https://melograno.io" }],
+  "require": { "php": ">=7.4" },
+  "require-dev": {
+    "phpunit/phpunit": "^9.6",
+    "yoast/phpunit-polyfills": "^1.1"
+  },
+  "autoload": { "psr-4": { "ABTestingForElementor\\": "src/" } },
+  "autoload-dev": { "psr-4": { "ABTestingForElementor\\Tests\\": "tests/" } },
+  "config": { "optimize-autoloader": true, "sort-packages": true }
+}
