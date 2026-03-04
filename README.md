@@ -33,10 +33,10 @@ Full specification: **[docs/PLUGIN_LOGIC.md](docs/PLUGIN_LOGIC.md)** — test ty
 ## Current Status
 
 - **Full-page A/B test:** Create from Elementor editor (floating button) or from **A/B Tests → Add New**. Variant B is a draft duplicate with noindex; control always lives on the canonical URL and variant is served on the same URL with `?abte_var=1`.
-- **Section A/B test:** Data model and Apply Winner (delete loser section) supported; section test creation from editor is planned for a follow-up.
+- **Section A/B test:** Considered, not supported yet.
 - **Variant assignment:**
   - Full-page: client-side cookie + early redirect to `?abte_var=1` (cache-friendly, no visible flicker).
-  - Section: server-side assignment per session/cookie; both variants live in one document, with the loser hidden at render time.
+  - Section: Not supported yet, considered: server-side assignment per session/cookie; both variants live in one document, with the loser hidden at render time.
 - **Tracking:** Lightweight JS (~4KB), `fetch`/`sendBeacon` where available; impressions, conversions and session metrics stored in DB; simple caching for active experiments per page.
 - **Conversion goals:** URL, form submission via CSS class `abte-cta`, engagement (scroll OR time), CTA click via CSS class `abte-cta`.
 - **Admin:** Experiments list (type, status, page, stats, Start/Stop/Apply winner), single experiment results, Settings (traffic split default, future options), New experiment (select page → create full-page test).
